@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeteFort Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050505;
+    color:white;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:100px;
+    letter-spacing:10px;
+    color:#00e5ff;
+    text-shadow:0 0 30px #00e5ff;
+}
+
+.hero-content p{
+    margin-top:15px;
+    font-size:22px;
+    color:#d0d0d0;
+}
+
+.hero-btn{
+    margin-top:35px;
+    padding:16px 42px;
+    border:none;
+    border-radius:14px;
+    background:#00e5ff;
+    color:black;
+    font-weight:700;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:scale(1.08);
+}
+
+.section{
+    width:92%;
+    max-width:1350px;
+    margin:auto;
+    padding:90px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:50px;
+    color:#00e5ff;
+    margin-bottom:55px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+    gap:35px;
+}
+
+.card{
+    background:#111;
+    border-radius:24px;
+    overflow:hidden;
+    border:1px solid #202020;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(0,229,255,0.2);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h2{
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.card-content p{
+    color:#bdbdbd;
+    margin-bottom:18px;
+}
+
+.price{
+    font-size:30px;
+    color:#00e5ff;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.buy-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#00e5ff;
+    color:black;
+    font-weight:700;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.buy-btn:hover{
+    background:white;
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.86);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    padding:20px;
+}
+
+.modal-content{
+    background:#101010;
+    width:100%;
+    max-width:750px;
+    border-radius:24px;
+    padding:30px;
+    border:1px solid #222;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-content h2{
+    color:#00e5ff;
+    margin-bottom:25px;
+}
+
+.transfer-box{
+    background:#0a0a0a;
+    padding:20px;
+    border-radius:16px;
+    border:1px solid #00e5ff;
+    margin-bottom:22px;
+}
+
+.transfer-box p{
+    margin:8px 0;
+    color:#d8d8d8;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+    background:#1d1d1d;
+    color:white;
+    font-size:15px;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#00e5ff;
+    color:black;
+    font-weight:700;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.close-btn{
+    margin-top:12px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#ff3030;
+    color:white;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.admin-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    border:none;
+    background:#00e5ff;
+    color:black;
+    font-size:25px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.order{
+    background:#181818;
+    border-radius:18px;
+    padding:20px;
+    margin-bottom:20px;
+    border:1px solid #252525;
+}
+
+.order h3{
+    color:#00e5ff;
+    margin-bottom:12px;
+}
+
+.order p{
+    margin:5px 0;
+    color:#d7d7d7;
+}
+
+.order img{
+    width:100%;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+.status{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 14px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.pending{
+    background:orange;
+    color:black;
+}
+
+.paid{
+    background:limegreen;
+    color:white;
+}
+
+.cancelled{
+    background:red;
+    color:white;
+}
+
+.actions{
+    margin-top:15px;
+}
+
+.actions button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    margin-right:10px;
+}
+
+.green{
+    background:limegreen;
+    color:white;
+}
+
+.red{
+    background:red;
+    color:white;
+}
+
+.empty{
+    text-align:center;
+    color:#888;
+    padding:40px;
+}
+
+footer{
+    text-align:center;
+    padding:35px;
+    border-top:1px solid #1f1f1f;
+    color:#777;
+}
+
+@media(max-width:700px){
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.hero-content p{
+    font-size:18px;
+}
+
+.section-title{
+    font-size:36px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>LETEFORT</h1>
+
+<p>Merch impresa en 3D para fans</p>
+
+<div style="margin-top:25px; display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+
+<img src="https://i.scdn.co/image/ab6761610000e5eb7f0c8a8b6c9c1d4d8d4b7c4f" style="width:120px; height:120px; border-radius:20px; object-fit:cover; border:3px solid #00e5ff;">
+
+<img src="https://i.scdn.co/image/ab67616d0000b27389f5b8f2e2cdb5f6f1c65b1d" style="width:120px; height:120px; border-radius:20px; object-fit:cover; border:3px solid #00e5ff;">
+
+<img src="https://i.scdn.co/image/ab67616d0000b273d4d4fd9f1f7c4fbe6d0a7c88" style="width:120px; height:120px; border-radius:20px; object-fit:cover; border:3px solid #00e5ff;">
+
+</div>
+
+<a href="https://open.spotify.com/intl-es/artist/1mrlhS9kZa3KCbmINl8cfX" target="_blank">
+<button class="hero-btn" style="margin-top:25px; background:#1DB954; color:white;">
+ESCUCHAR EN SPOTIFY
+</button>
+</a>
+
+<a href="#shop">
+<button class="hero-btn">VER PRODUCTOS</button>
+</a>
+
+</div>
+
+</section>
+
+<section class="section" id="shop">
+
+<h2 class="section-title">Productos</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Llavero LeteFort</h2>
+<p>Llavero pequeño impreso en 3D.</p>
+<div class="price">$3.990</div>
+<button class="buy-btn" onclick="openOrder('Llavero LeteFort','$3.990')">Comprar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516542076529-1ea3854896f2?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Mini Macetero</h2>
+<p>Macetero decorativo minimalista.</p>
+<div class="price">$4.990</div>
+<button class="buy-btn" onclick="openOrder('Mini Macetero','$4.990')">Comprar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Mini Figura Gamer</h2>
+<p>Figura pequeña decorativa.</p>
+<div class="price">$6.990</div>
+<button class="buy-btn" onclick="openOrder('Mini Figura Gamer','$6.990')">Comprar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Organizador de Cables</h2>
+<p>Perfecto para escritorio gamer.</p>
+<div class="price">$2.990</div>
+<button class="buy-btn" onclick="openOrder('Organizador de Cables','$2.990')">Comprar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Mini Logo LeteFort</h2>
+<p>Decoración de escritorio impresa en 3D.</p>
+<div class="price">$4.490</div>
+<button class="buy-btn" onclick="openOrder('Mini Logo LeteFort','$4.490')">Comprar</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+<div class="card-content">
+<h2>Soporte Celular</h2>
+<p>Soporte compacto para teléfono.</p>
+<div class="price">$5.990</div>
+<button class="buy-btn" onclick="openOrder('Soporte Celular','$5.990')">Comprar</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="modal" id="orderModal">
+<div class="modal-content">
+
+<h2>Finalizar compra</h2>
+
+<div class="transfer-box">
+<p><b>Nombre:</b> Domingo Letelier De Urruticoechea</p>
+<p><b>RUT:</b> 23.663.534-1</p>
+<p><b>Banco:</b> Santander</p>
+<p><b>Cuenta:</b> Cuenta Más Lucas</p>
+<p><b>Número:</b> 0 056 23 66353 4</p>
+<p><b>Correo:</b> domingo.letelier@pupilsgrange.cl</p>
+</div>
+
+<input type="text" id="name" placeholder="Nombre completo">
+<input type="text" id="address" placeholder="Dirección">
+<input type="text" id="city" placeholder="Ciudad">
+<input type="text" id="phone" placeholder="Teléfono">
+<input type="email" id="email" placeholder="Correo electrónico">
+<input type="file" id="proof">
+
+<button class="submit-btn" onclick="createOrder()">Crear pedido</button>
+<button class="close-btn" onclick="closeOrderModal()">Cerrar</button>
+
+</div>
+</div>
+
+<div class="modal" id="adminModal">
+<div class="modal-content">
+
+<div id="loginArea">
+<h2>Panel Admin</h2>
+<input type="password" id="adminPassword" placeholder="Clave admin">
+<button class="submit-btn" onclick="loginAdmin()">Entrar</button>
+</div>
+
+<div id="adminPanel" style="display:none;">
+<h2>Pedidos</h2>
+<div id="ordersContainer"></div>
+</div>
+
+<button class="close-btn" onclick="closeAdminModal()">Cerrar</button>
+
+</div>
+</div>
+
+<button class="admin-btn" onclick="openAdminModal()">⚙</button>
+
+<footer>
+© 2026 LeteFort Store
+</footer>
+
+<script>
+
+let selectedProduct = '';
+let selectedPrice = '';
+
+function openOrder(product,price){
+
+selectedProduct = product;
+selectedPrice = price;
+
+document.getElementById('orderModal').style.display = 'flex';
+
+}
+
+function closeOrderModal(){
+
+document.getElementById('orderModal').style.display = 'none';
+
+}
+
+function createOrder(){
+
+let name = document.getElementById('name').value;
+let address = document.getElementById('address').value;
+let city = document.getElementById('city').value;
+let phone = document.getElementById('phone').value;
+let email = document.getElementById('email').value;
+let proof = document.getElementById('proof').files[0];
+
+if(!name || !address || !city || !phone || !email || !proof){
+alert('Completa todos los campos');
+return;
+}
+
+let reader = new FileReader();
+
+reader.onload = function(event){
+
+let order = {
+product:selectedProduct,
+price:selectedPrice,
+name:name,
+address:address,
+city:city,
+phone:phone,
+email:email,
+proof:event.target.result,
+status:'Pendiente'
+};
+
+let orders = JSON.parse(localStorage.getItem('letefortOrders')) || [];
+
+orders.push(order);
+
+localStorage.setItem('letefortOrders',JSON.stringify(orders));
+
+alert('Pedido enviado correctamente');
+
+closeOrderModal();
+
+};
+
+reader.readAsDataURL(proof);
+
+}
+
+function openAdminModal(){
+
+document.getElementById('adminModal').style.display = 'flex';
+
+}
+
+function closeAdminModal(){
+
+document.getElementById('adminModal').style.display = 'none';
+
+}
+
+function loginAdmin(){
+
+let password = document.getElementById('adminPassword').value;
+
+if(password === '889988'){
+
+document.getElementById('loginArea').style.display = 'none';
+document.getElementById('adminPanel').style.display = 'block';
+
+loadOrders();
+
+}else{
+
+alert('Clave incorrecta');
+
+}
+
+}
+
+function loadOrders(){
+
+let container = document.getElementById('ordersContainer');
+
+let orders = JSON.parse(localStorage.getItem('letefortOrders')) || [];
+
+container.innerHTML = '';
+
+if(orders.length === 0){
+
+container.innerHTML = '<div class="empty">No hay pedidos todavía</div>';
+return;
+
+}
+
+orders.forEach((order,index)=>{
+
+let statusClass = 'pending';
+
+if(order.status === 'Pagado'){
+statusClass = 'paid';
+}
+
+if(order.status === 'Cancelado'){
+statusClass = 'cancelled';
+}
+
+container.innerHTML += `
+
+<div class="order">
+
+<h3>${order.product}</h3>
+
+<p><b>Precio:</b> ${order.price}</p>
+<p><b>Cliente:</b> ${order.name}</p>
+<p><b>Dirección:</b> ${order.address}</p>
+<p><b>Ciudad:</b> ${order.city}</p>
+<p><b>Teléfono:</b> ${order.phone}</p>
+<p><b>Correo:</b> ${order.email}</p>
+
+<img src="${order.proof}">
+
+<div class="status ${statusClass}">${order.status}</div>
+
+<div class="actions">
+<button class="green" onclick="markPaid(${index})">Pagado</button>
+<button class="red" onclick="markCancelled(${index})">Cancelar</button>
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function markPaid(index){
+
+let orders = JSON.parse(localStorage.getItem('letefortOrders'));
+
+orders[index].status = 'Pagado';
+
+localStorage.setItem('letefortOrders',JSON.stringify(orders));
+
+loadOrders();
+
+}
+
+function markCancelled(index){
+
+let orders = JSON.parse(localStorage.getItem('letefortOrders'));
+
+orders[index].status = 'Cancelado';
+
+localStorage.setItem('letefortOrders',JSON.stringify(orders));
+
+loadOrders();
+
+}
+
+</script>
+
+</body>
+</html>
